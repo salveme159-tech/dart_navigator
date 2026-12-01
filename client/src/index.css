@@ -615,8 +615,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid #22c7a5; outline-
 .live-series .dart-ask-table td small { font-size: 12px; color: #64748b; }
 .live-series .dart-ask-table .series-ok { color: #047857; }
 /* ==========================================================================
-   DART Finder -> 대한전선 홍보 업무실 Apple Minimalist Light 완전 통일 테마
-   적용 방법: GitHub(dart_navigator-main/client/src/index.css) 맨 하단에 붙여넣기 후 Render 재배포
+   DART Finder -> 대한전선 홍보 업무실 Apple Minimalist Light 완전 통일 테마 v2
+   적용 방법: GitHub(dart_navigator-main/client/src/index.css) 맨 하단에
+   기존에 붙여넣었던 v1 코드를 지우고 아래 v2 코드로 교체한 뒤 커밋 -> Render 재배포
    ========================================================================== */
 
 :root {
@@ -639,52 +640,123 @@ body {
   letter-spacing: -0.015em;
 }
 
-/* 헤더 / 네비게이션 애플 Frosted Glass 통일 */
-header, nav, .topbar, .app-header, [class*="header"] {
-  background: rgba(255, 255, 255, 0.86) !important;
-  backdrop-filter: saturate(180%) blur(20px) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.07) !important;
+/* 1. 좌측 사이드바 (다크 그린 -> 애플 라이트 화이트) */
+aside,
+aside.bg-emerald-950,
+.bg-emerald-950 {
+  background: #FFFFFF !important;
+  color: #1D1D1F !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+/* 사이드바 로고 텍스트 (흰색 -> 다크 차콜) */
+aside .text-white,
+aside .text-emerald-50,
+aside .text-emerald-100 {
   color: #1D1D1F !important;
 }
-
-/* 카드 / 패널 통일 (18px 라운드 + 미세 그림자) */
-.card, [class*="panel"], [class*="card"] {
-  background: #FFFFFF !important;
-  border: 1px solid rgba(0, 0, 0, 0.06) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04), 0 0 1px rgba(0, 0, 0, 0.06) !important;
+aside .border-emerald-900\/60,
+aside [class*="border-emerald-900"] {
+  border-color: rgba(0, 0, 0, 0.08) !important;
 }
 
-/* 버튼 애플 필형 통일 */
-button {
-  border-radius: 999px !important;
+/* 2. 사이드바 내비게이션 메뉴 (비활성/활성 가독성 완전 복구) */
+aside nav {
+  background: transparent !important;
+  border-bottom: none !important;
+  backdrop-filter: none !important;
+}
+aside nav button {
+  color: #515154 !important;
+  background: transparent !important;
+  border-radius: 10px !important;
   font-weight: 600 !important;
   transition: all 0.15s ease !important;
 }
-button:focus-visible, input:focus-visible, select:focus-visible {
-  outline: 2px solid #0071E3 !important;
-  outline-offset: 2px !important;
+aside nav button:hover {
+  background: #F2F2F7 !important;
+  color: #1D1D1F !important;
+}
+/* 활성 메뉴 (에메랄드 -> 애플 블루) */
+aside nav button[class*="bg-emerald-6"],
+aside nav button[class*="bg-emerald-7"],
+aside nav button[class*="bg-emerald-5"],
+aside nav button.active {
+  background: #0071E3 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(0, 113, 227, 0.25) !important;
+}
+aside nav button[class*="bg-emerald-"] *,
+aside nav button.active * {
+  color: #FFFFFF !important;
 }
 
-/* 입력창 / 검색창 통일 */
-input[type="text"], input[type="search"], input[type="password"], select, textarea {
-  border-radius: 10px !important;
-  border: 1px solid rgba(0, 0, 0, 0.13) !important;
+/* 3. 메인 영역 다크 그린 히어로 배너 (DART 조회 대기 / 기업 현황 배너 -> 애플 화이트 카드) */
+main .bg-emerald-950,
+main [class*="bg-emerald-9"],
+main [class*="from-emerald-9"] {
   background: #FFFFFF !important;
   color: #1D1D1F !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04) !important;
+}
+main .bg-emerald-950 .text-white,
+main [class*="bg-emerald-9"] .text-white {
+  color: #1D1D1F !important;
+}
+main .bg-emerald-950 [class*="text-emerald-3"],
+main .bg-emerald-950 [class*="text-emerald-4"],
+main [class*="bg-emerald-9"] [class*="text-emerald-3"],
+main [class*="bg-emerald-9"] [class*="text-emerald-4"] {
+  color: #0071E3 !important;
+}
+main .bg-emerald-950 [class*="text-emerald-2"],
+main .bg-emerald-950 [class*="text-slate-3"],
+main [class*="bg-emerald-9"] [class*="text-emerald-2"] {
+  color: #6E6E73 !important;
+}
+
+/* 히어로 배너 내 버튼 (요약 보고서 보기 / 질문하기) */
+main .bg-emerald-950 button,
+main [class*="bg-emerald-9"] button {
+  background: #0071E3 !important;
+  color: #FFFFFF !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+}
+main .bg-emerald-950 button:hover,
+main [class*="bg-emerald-9"] button:hover {
+  background: #0077ED !important;
+}
+
+/* 4. 상단 상태 알림 배너 (민트 그린 -> 애플 소프트 블루) */
+[class*="bg-emerald-50"] {
+  background: #F0F7FF !important;
+  border-color: rgba(0, 113, 227, 0.18) !important;
+  color: #004A99 !important;
+}
+[class*="text-emerald-7"],
+[class*="text-emerald-8"],
+[class*="text-emerald-9"] {
+  color: #005BB5 !important;
+}
+
+/* 5. 카드 · 버튼 · 입력창 애플 미니멀 라이트 통일 */
+main [class*="rounded-2xl"],
+main [class*="rounded-xl"] {
+  border-color: rgba(0, 0, 0, 0.07) !important;
+}
+button {
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+input[type="text"], input[type="search"], input[type="password"], select, textarea {
+  border-radius: 10px !important;
+  border-color: rgba(0, 0, 0, 0.14) !important;
 }
 input:focus, select:focus, textarea:focus {
   border-color: #0071E3 !important;
   box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12) !important;
 }
 
-/* 테이블 헤더 & 행 통일 */
-table thead th {
-  background: rgba(249, 249, 251, 0.94) !important;
-  color: #6E6E73 !important;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12) !important;
-}
-table tbody tr:hover td {
-  background: #F7F9FC !important;
-}
