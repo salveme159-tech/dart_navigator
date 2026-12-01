@@ -614,3 +614,77 @@ button:focus-visible, input:focus-visible { outline: 2px solid #22c7a5; outline-
 .live-series .dart-ask-table .series-value { font-weight: 700; color: #0f172a; white-space: nowrap; text-align: center !important; }
 .live-series .dart-ask-table td small { font-size: 12px; color: #64748b; }
 .live-series .dart-ask-table .series-ok { color: #047857; }
+/* ==========================================================================
+   DART Finder -> 대한전선 홍보 업무실 Apple Minimalist Light 완전 통일 테마
+   적용 방법: GitHub(dart_navigator-main/client/src/index.css) 맨 하단에 붙여넣기 후 Render 재배포
+   ========================================================================== */
+
+:root {
+  --background: #F5F5F7 !important;
+  --foreground: #1D1D1F !important;
+  --card: #FFFFFF !important;
+  --card-foreground: #1D1D1F !important;
+  --primary: #0071E3 !important;
+  --primary-foreground: #FFFFFF !important;
+  --border: rgba(0, 0, 0, 0.08) !important;
+  --input: rgba(0, 0, 0, 0.13) !important;
+  --ring: #0071E3 !important;
+}
+
+body {
+  background: #F5F5F7 !important;
+  color: #1D1D1F !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.015em;
+}
+
+/* 헤더 / 네비게이션 애플 Frosted Glass 통일 */
+header, nav, .topbar, .app-header, [class*="header"] {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07) !important;
+  color: #1D1D1F !important;
+}
+
+/* 카드 / 패널 통일 (18px 라운드 + 미세 그림자) */
+.card, [class*="panel"], [class*="card"] {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04), 0 0 1px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* 버튼 애플 필형 통일 */
+button {
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  transition: all 0.15s ease !important;
+}
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #0071E3 !important;
+  outline-offset: 2px !important;
+}
+
+/* 입력창 / 검색창 통일 */
+input[type="text"], input[type="search"], input[type="password"], select, textarea {
+  border-radius: 10px !important;
+  border: 1px solid rgba(0, 0, 0, 0.13) !important;
+  background: #FFFFFF !important;
+  color: #1D1D1F !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #0071E3 !important;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12) !important;
+}
+
+/* 테이블 헤더 & 행 통일 */
+table thead th {
+  background: rgba(249, 249, 251, 0.94) !important;
+  color: #6E6E73 !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12) !important;
+}
+table tbody tr:hover td {
+  background: #F7F9FC !important;
+}
