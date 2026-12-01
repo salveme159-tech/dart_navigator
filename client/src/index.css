@@ -615,9 +615,12 @@ button:focus-visible, input:focus-visible { outline: 2px solid #22c7a5; outline-
 .live-series .dart-ask-table td small { font-size: 12px; color: #64748b; }
 .live-series .dart-ask-table .series-ok { color: #047857; }
 /* ==========================================================================
-   DART Finder -> 대한전선 홍보 업무실 Apple Minimalist Light 완전 통일 테마 v2
-   적용 방법: GitHub(dart_navigator-main/client/src/index.css) 맨 하단에
-   기존에 붙여넣었던 v1 코드를 지우고 아래 v2 코드로 교체한 뒤 커밋 -> Render 재배포
+   DART Finder -> 대한전선 홍보 업무실 Apple Minimalist Light 완전 통일 테마 v3
+   - v2 대비 수정:
+     1) '공시 알림 및 최신 현황' 메뉴(span 포함) 흰색 글씨 가독성 완전 복구
+     2) 좌측 하단 'API 변경' 버튼 영역 완전히 숨김
+   적용 방법: GitHub(dart_navigator-main/client/src/index.css) 맨 하단의
+   기존 v2 코드를 지우고 아래 v3 코드로 교체한 뒤 커밋 -> Render 재배포
    ========================================================================== */
 
 :root {
@@ -652,7 +655,8 @@ aside.bg-emerald-950,
 /* 사이드바 로고 텍스트 (흰색 -> 다크 차콜) */
 aside .text-white,
 aside .text-emerald-50,
-aside .text-emerald-100 {
+aside .text-emerald-100,
+aside [class*="text-emerald-100"] {
   color: #1D1D1F !important;
 }
 aside .border-emerald-900\/60,
@@ -660,14 +664,18 @@ aside [class*="border-emerald-900"] {
   border-color: rgba(0, 0, 0, 0.08) !important;
 }
 
-/* 2. 사이드바 내비게이션 메뉴 (비활성/활성 가독성 완전 복구) */
+/* 2. 사이드바 내비게이션 메뉴 (비활성/활성 가독성 완전 복구 - 공시 알림 span 포함) */
 aside nav {
   background: transparent !important;
   border-bottom: none !important;
   backdrop-filter: none !important;
 }
+aside nav button,
+aside nav button span,
+aside nav button svg {
+  color: #3A3A3C !important;
+}
 aside nav button {
-  color: #515154 !important;
   background: transparent !important;
   border-radius: 10px !important;
   font-weight: 600 !important;
@@ -677,7 +685,12 @@ aside nav button:hover {
   background: #F2F2F7 !important;
   color: #1D1D1F !important;
 }
-/* 활성 메뉴 (에메랄드 -> 애플 블루) */
+aside nav button:hover span,
+aside nav button:hover svg {
+  color: #1D1D1F !important;
+}
+
+/* 활성 메뉴 (에메랄드 -> 애플 블루, 글씨/아이콘 흰색) */
 aside nav button[class*="bg-emerald-6"],
 aside nav button[class*="bg-emerald-7"],
 aside nav button[class*="bg-emerald-5"],
@@ -691,7 +704,12 @@ aside nav button.active * {
   color: #FFFFFF !important;
 }
 
-/* 3. 메인 영역 다크 그린 히어로 배너 (DART 조회 대기 / 기업 현황 배너 -> 애플 화이트 카드) */
+/* 3. 좌측 사이드바 하단 'API 변경' 기능 완전히 제거 */
+aside > div:last-child {
+  display: none !important;
+}
+
+/* 4. 메인 영역 다크 그린 히어로 배너 -> 애플 화이트 카드 */
 main .bg-emerald-950,
 main [class*="bg-emerald-9"],
 main [class*="from-emerald-9"] {
@@ -730,7 +748,7 @@ main [class*="bg-emerald-9"] button:hover {
   background: #0077ED !important;
 }
 
-/* 4. 상단 상태 알림 배너 (민트 그린 -> 애플 소프트 블루) */
+/* 5. 상단 상태 알림 배너 (민트 그린 -> 애플 소프트 블루) */
 [class*="bg-emerald-50"] {
   background: #F0F7FF !important;
   border-color: rgba(0, 113, 227, 0.18) !important;
@@ -742,7 +760,7 @@ main [class*="bg-emerald-9"] button:hover {
   color: #005BB5 !important;
 }
 
-/* 5. 카드 · 버튼 · 입력창 애플 미니멀 라이트 통일 */
+/* 6. 카드 · 버튼 · 입력창 애플 미니멀 라이트 통일 */
 main [class*="rounded-2xl"],
 main [class*="rounded-xl"] {
   border-color: rgba(0, 0, 0, 0.07) !important;
