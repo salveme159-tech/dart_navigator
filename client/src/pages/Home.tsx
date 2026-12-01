@@ -2019,7 +2019,10 @@ export default function Home() {
 
             <div className="rounded-lg border border-stone-300 bg-white/70 px-3 py-2 text-xs text-stone-600">
               <span className="font-bold text-stone-800">최신 확인 공시:</span> {currentCompany.reportName || currentCompany.period || "DART 정기보고서"} · {currentCompany.basisCode === "OFS" ? "별도 기준" : "연결 기준"}
-              {/^\d{14}$/.test(currentCompany.rceptNo || "") && <> · <a className="font-bold text-emerald-800 underline" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${currentCompany.rceptNo}`} target="_blank" rel="noreferrer">공시 원문 확인 ↗</a></>}
+              {/^\d{14}$/.test(currentCompany.rceptNo || "") && <> · <a className="font-bold text-emerald-800 underline" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${currentCompany.rceptNo}`} target="_blank" rel="noreferrer">공시 원문 확인 ↗</a>{window.parent !== window && <button type="button" className="ml-2 underline" onClick={()=>{
+                const n=currentCompany.rceptNo || "";
+                window.parent.postMessage({source:"pr-workspace-plugin",type:"filing",filing:{url:"https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+n,title:currentCompany.corpName+" · "+(currentCompany.reportName || "DART 정기보고서"),date:n.slice(0,4)+"-"+n.slice(4,6)+"-"+n.slice(6,8)}},"*");
+              }}>타임라인에 등록</button>}</>}
             </div>
             <h2 className="text-lg md:text-xl font-bold text-stone-900">
               {currentCompany.corpName} 재무 종합 분석 — 매출 {officialMetricText("revenue")} · 영업이익 {officialMetricText("operatingProfit")} (영업이익률 {officialMetricText("operatingMargin", "%")})
